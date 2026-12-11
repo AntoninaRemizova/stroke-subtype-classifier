@@ -93,25 +93,29 @@
 
 ---
 
-## 3. Диаграмма компонентов (контейнер `<название>`)
+## 3. Диаграмма компонентов (контейнер Серверное приложение (API))
 
-<Вводное предложение: почему выбран этот контейнер для детализации.>
+Выбран контейнер Серверное приложение (API), так как он является центральной точкой входа для всех клиентских приложений, обеспечивает безопасность (аутентификацию/авторизацию), маршрутизацию запросов и интеграцию с внешними системами (РИС, МИС).
+
 
 ### Диаграмма
 
-![Components API](./docs/c4/03-components-api.png)
+![Components API](./components-1.png)
 
 ### Описание компонентов
 
 | Компонент | Роль | Технология | Покрываемые FR |
-|---|---|---|---|
-| BookingController | Controller | NestJS Controller | FR-03, FR-04 |
-| BookingService | Service | TypeScript | FR-03, FR-04, FR-05 |
-| BookingRepository | Repository | TypeORM | — |
-| PaymentClient | Integration | HTTP client | FR-06 |
-| EventPublisher | Integration | BullMQ | FR-07 |
-| … | | | |
-
+| :--- | :--- | :--- | :--- |
+| Контроллер авторизации | Controller | FastAPI Router | NFR-03 |
+| Контроллер снимков | Controller | FastAPI Router | FR-01, FR-16 |
+| Контроллер анализа | Controller | FastAPI Router | FR-04, FR-10 |
+| Контроллер отчетов | Controller | FastAPI Router | FR-14, FR-15 |
+| Сервис изображений | Application Service | Python | FR-02, FR-03 |
+| Оркестратор анализа | Application Service | Python | FR-04, FR-10 |
+| HL7 Сервис | Integration | Python / hl7apy | FR-15 |
+| Клиент хранилища | Integration | Boto3 (S3) | - |
+| Слой репозиториев | Repository | SQLAlchemy | - |
+| Публикатор событий | Integration / Events | Celery Client | - |
 ---
 
 ## 4. Компоненты второго контейнера (контейнер `<название>`)
